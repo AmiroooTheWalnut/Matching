@@ -24,6 +24,8 @@ for testIndex=1:numTests
         all_obj_1to1(omegaValIndex,testIndex)=objVal_1to1;
         all_obj_2to1(omegaValIndex,testIndex)=objVal_2to1;
     end
+    disp('experiment number:')
+    disp(testIndex)
 end
 styles={"o","+","*",".","x"};
 figure(2)
