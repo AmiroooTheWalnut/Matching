@@ -1,7 +1,7 @@
 clc
 clear
 rng(1)
-numTests=10;
+numTests=100;
 n=8;
 np=8;
 omegaVals=[0.001];
@@ -39,7 +39,8 @@ for omegaValIndex=1:numOmegas
     legendCell{1,numOmegas+omegaValIndex}=strcat("Omega ",num2str(omegaVals(1,omegaValIndex))," 2-1 matching");
 end
 legend(legendCell)
-title("Rho values")
+title("Rho values random experiments")
+savefig('Rho_values_random_experiments.fig')
 figure(3)
 clf
 hold on
@@ -53,8 +54,8 @@ for omegaValIndex=1:numOmegas
     legendCell{1,numOmegas+omegaValIndex}=strcat("Omega ",num2str(omegaVals(1,omegaValIndex))," 2-1 matching");
 end
 legend(legendCell)
-title("Objective fcn values")
-
+title("Objective fcn values random experiments")
+savefig('Objective_fcn_values_random_experiments.fig')
 figure(4)
 clf
 hold on
@@ -62,4 +63,6 @@ bar(omegaVals,[min(all_rho_1to1,[],2),min(all_rho_2to1,[],2)])
 legend({"1-1 matching","2-1 matching"},'Location','northwest')
 xlabel("Omega value")
 ylabel("Minimum rho")
-title("Minimum rho value over experiments")
+title("Minimum rho value over random experiments")
+savefig('Minimum_rho_value_over_random_experiments.fig')
+save('compared_2_1_random.mat')
