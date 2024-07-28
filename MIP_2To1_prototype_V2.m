@@ -1,6 +1,6 @@
 clc
 clear
-rng(12)
+rng(1)
 
 n=60;
 np=60;

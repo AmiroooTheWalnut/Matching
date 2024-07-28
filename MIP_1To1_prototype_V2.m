@@ -1,9 +1,9 @@
 clc
 clear
-rng(123)
+rng(1)
 
-n=20;
-np=20;
+n=10;
+np=10;
 x=rand(1,n);
 y=rand(1,n);
 xp=rand(1,np);

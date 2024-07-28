@@ -1,6 +1,6 @@
 clc
 clear
-
+rng(1)
 n=3;
 
 x=rand(1,n);

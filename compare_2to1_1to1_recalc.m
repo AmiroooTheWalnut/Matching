@@ -15,6 +15,11 @@ for testIndex=1:numTests
     y=rand(1,n);
     xp=rand(1,np);
     yp=rand(1,np);
+    figure(10)
+    clf
+    hold on
+    scatter(x,y)
+    scatter(xp,yp)
     for omegaValIndex=1:numOmegas
         disp(strcat("Omega value: ",num2str(omegaVals(1,omegaValIndex))," Test ",num2str(testIndex)))
         [~,rho_1to1,objVal_1to1]=MIP_1to1_fcn(n,np,x,y,xp,yp,omegaVals(1,omegaValIndex),1,[]);
@@ -42,6 +47,8 @@ for omegaValIndex=1:numOmegas
 end
 legend(legendCell)
 title("Rho values recalc random experiments")
+savefig(strcat('Rho_values_recalc_random_experiments_n_',num2str(n),'.fig'))
+
 figure(3)
 clf
 hold on
@@ -56,6 +63,7 @@ for omegaValIndex=1:numOmegas
 end
 legend(legendCell)
 title("Objective fcn values recalc random experiments")
+savefig(strcat('Objective_fcn_values_recalc_random_experiments_n_',num2str(n),'.fig'))
 
 figure(4)
 clf
@@ -65,5 +73,16 @@ legend({"1-1 matching","2-1 matching"},'Location','northwest')
 xlabel("Omega value")
 ylabel("Minimum rho")
 title("Minimum rho value recalc over random experiments")
+savefig(strcat('Minimum_rho_value_recalc_over_random_experiments_n_',num2str(n),'.fig'))
+
+figure(5)
+clf
+hold on
+bar(omegaVals,[max(all_rho_1to1,[],2),max(all_rho_2to1,[],2)])
+legend({"1-1 matching","2-1 matching"},'Location','northwest')
+xlabel("Omega value")
+ylabel("Maximum rho")
+title("Maximum rho value recalc over random experiments")
+savefig(strcat('Maximum_rho_value_recalc_over_random_experiments_n_',num2str(n),'.fig'))
 
 save(strcat('compared_2_1_random_recalc_',num2str(numTests),'.mat'))

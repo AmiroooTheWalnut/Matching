@@ -115,6 +115,7 @@ end
 legend(legendCell)
 title("Rho values tucson")
 savefig('Rho_values_tucson.fig')
+
 figure(3)
 clf
 hold on
@@ -139,4 +140,14 @@ legend({"1-1 matching","2-1 matching"},'Location','northwest')
 xlabel("Omega value")
 ylabel("Minimum rho")
 savefig('Minimum_rho_value_over_tucson.fig')
-save(strcat('compared_2_1_tucson_',num2str(numTests),'.mat'))
+
+figure(5)
+clf
+hold on
+bar(omegaVals,[max(all_rho_1to1,[],2),max(all_rho_2to1,[],2)])
+legend({"1-1 matching","2-1 matching"},'Location','northwest')
+xlabel("Omega value")
+ylabel("Maximum rho")
+savefig('Maximum_rho_value_over_tucson.fig')
+
+save(strcat('compared_2_1_tucson','.mat'))
