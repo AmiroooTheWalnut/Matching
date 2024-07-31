@@ -92,7 +92,7 @@ set(gca,'FontName','times')
 load("compared_2_1_CH_tucson.mat")
 data=[max(all_rho_1to1,[],2),max(all_rho_2to1,[],2)];
 load("compared_2_1_CH_tucson_recalc.mat")
-data=[data,2.544];
+data=[data,max(all_rho_2to1,[],2)];
 figure(2)
 clf
 hold on
