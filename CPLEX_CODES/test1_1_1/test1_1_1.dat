@@ -1,0 +1,7 @@
+/*********************************************
+ * OPL 22.1.1.0 Data
+ * Author: user
+ * Creation Date: Jul 27, 2024 at 11:17:04 PM
+ *********************************************/
+ CSVConnection csv2("d_matrix.csv?firstIsHeader=false", "");
+ d from CSVRead(csv2, "");
