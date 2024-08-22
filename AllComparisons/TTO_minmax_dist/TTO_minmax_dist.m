@@ -13,6 +13,7 @@ if isfile('TTO_minmax_dist.mat')
     baseFolder=cd('..');
     [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp);
     [penVD,assignmentVD]=userPenaltyVD(X,Y,sol,x,y,xp,yp);
+    disp('!!!')
 else
     numTests=1000;
     n=10;
