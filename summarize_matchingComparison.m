@@ -4,6 +4,8 @@ load("compared_2_1_random_CH_1000_n_10.mat")
 data=[all_rho_1to1',all_rho_2to1'];
 load("compared_2_1_random_CH_recalc_1000_n_10.mat")
 data=[data,all_rho_2to1'];
+% load("compared_2_1_random_CH_recalc_1000_n_10.mat")
+% data=[data,all_rho_2to1'];
 figure(1)
 clf
 hold on

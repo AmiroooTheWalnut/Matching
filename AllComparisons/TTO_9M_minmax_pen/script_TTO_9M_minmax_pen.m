@@ -401,20 +401,20 @@ for j=1:np
     F_j(1,j)=round(sol(n*np+n*np+n+n+n+np+np+j));
 end
 
-s=scatter(x(1,find(CH_i==1)),y(1,find(CH_i==1)),'d','filled','MarkerFaceColor',[0 .0 .9]);
-s.SizeData = 100;
-s=scatter(xp(1,find(CH_j==1)),yp(1,find(CH_j==1)),'d','filled','MarkerFaceColor',[0.9 .0 .0]);
-s.SizeData = 100;
+sCH=scatter(x(1,find(CH_i==1)),y(1,find(CH_i==1)),'d','filled','MarkerFaceColor',[0 .0 .9]);
+sCH.SizeData = 100;
+gCH=scatter(xp(1,find(CH_j==1)),yp(1,find(CH_j==1)),'d','filled','MarkerFaceColor',[0.9 .0 .0]);
+gCH.SizeData = 100;
 
-s=scatter(x(1,find(A_i==1)),y(1,find(A_i==1)),'o','filled','MarkerFaceColor',[0 .0 .9]);
-s.SizeData = 100;
-s=scatter(xp(1,find(A_j==1)),yp(1,find(A_j==1)),'o','filled','MarkerFaceColor',[0.9 .0 .0]);
-s.SizeData = 100;
+sA=scatter(x(1,find(A_i==1)),y(1,find(A_i==1)),'o','filled','MarkerFaceColor',[0 .0 .9]);
+sA.SizeData = 100;
+gA=scatter(xp(1,find(A_j==1)),yp(1,find(A_j==1)),'o','filled','MarkerFaceColor',[0.9 .0 .0]);
+gA.SizeData = 100;
 
-s=scatter(x(1,find(F_i==1)),y(1,find(F_i==1)),'square','filled','MarkerFaceColor',[0 .0 .9]);
-s.SizeData = 100;
-s=scatter(xp(1,find(F_j==1)),yp(1,find(F_j==1)),'square','filled','MarkerFaceColor',[0.9 .0 .0]);
-s.SizeData = 100;
+sF=scatter(x(1,find(F_i==1)),y(1,find(F_i==1)),'square','filled','MarkerFaceColor',[0 .0 .9]);
+sF.SizeData = 100;
+gF=scatter(xp(1,find(F_j==1)),yp(1,find(F_j==1)),'square','filled','MarkerFaceColor',[0.9 .0 .0]);
+gF.SizeData = 100;
 
 solution_ij(n,np)=0;
 for i=1:n
@@ -485,8 +485,9 @@ for i=1:n
         end
     end
 end
+lg = legend([sCH gCH sA gA sF gF],{'Shop Cluster Head','Gym Cluster Head','Shop Adjacent','Gym Adjacent','Shop Far','Gym Far'});
 
-matching_sol=solution_ij;
+matching_sol={solution_ij,solution_ji};
 rho=sol(n*np+n*np+n+n+n+np+np+np+1,1);
 objVal=fval;
 disp(strcat("2-1 obj val: ",num2str(fval)," rho: ",num2str(rho)))
