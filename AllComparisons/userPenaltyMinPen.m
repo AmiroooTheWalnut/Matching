@@ -86,24 +86,24 @@ end
 figure(1)
 clf
 hold on
-image(assignment)
+image(X(1,:),Y(:,1)',assignment)
 colormap(c);
-set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
-set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
+%set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
+%set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
 colorIndicesN(size(x,2))=0;
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     colorIndicesN(1,s)=clusters(s,indices(1,1));
 end
-s = scatter(x*size(assignment,1),y*size(assignment,2),40,c(colorIndicesN,:),'filled');
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
 s.MarkerEdgeColor = 'k';
 
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
-        clusterVal=clusters(s,indices(1,m));
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color','k','LineWidth',3.3)
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color',c(clusterVal,:),'LineWidth',3)
+        %clusterVal=clusters(s,indices(1,m));
+        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
@@ -112,34 +112,39 @@ for g=1:size(xp,2)
     indices=find(clusters(:,g)>0);
     colorIndicesNP(1,g)=clusters(indices(1,1),g);
 end
-s = scatter(xp*size(assignment,1),yp*size(assignment,2),40,c(colorIndicesNP,:),'filled');
-s.MarkerEdgeColor = 'w';
-xlim([0,1*size(assignment,1)])
-ylim([0,1*size(assignment,2)])
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
+s.MarkerEdgeColor = 'k';
+xlim([min(X(1,:)),max(X(1,:))])
+ylim([min(Y(:,1)),max(Y(:,1))])
+daspect([1,1,1])
+
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
 
 figure(2)
 clf
 hold on
-imagesc(pen)
+imagesc(X(1,:),Y(:,1)',pen)
 cp = jet(1000);
 colormap(cp);
-set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
-set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
+%set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
+%set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
 colorIndicesN=[];
 colorIndicesN(size(x,2))=0;
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     colorIndicesN(1,s)=clusters(s,indices(1,1));
 end
-s = scatter(x*size(assignment,1),y*size(assignment,2),40,c(colorIndicesN,:),'filled');
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
 s.MarkerEdgeColor = 'k';
 
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
-        clusterVal=clusters(s,indices(1,m));
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color','k','LineWidth',3.3)
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color',c(clusterVal,:),'LineWidth',3)
+        %clusterVal=clusters(s,indices(1,m));
+        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
@@ -148,23 +153,29 @@ for g=1:size(xp,2)
     indices=find(clusters(:,g)>0);
     colorIndicesNP(1,g)=clusters(indices(1,1),g);
 end
-s = scatter(xp*size(assignment,1),yp*size(assignment,2),40,c(colorIndicesNP,:),'filled');
-s.MarkerEdgeColor = 'w';
-xlim([0,1*size(assignment,1)])
-ylim([0,1*size(assignment,2)])
-disp('!!!')
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
+s.MarkerEdgeColor = 'k';
+xlim([min(X(1,:)),max(X(1,:))])
+ylim([min(Y(:,1)),max(Y(:,1))])
+%disp('!!!')
 
 % [M,I] = max(pen,[],"all")
 
 [M,I] = max(pen,[],"all","linear");
 [dim1, dim2] = ind2sub(size(pen),I)
-text(dim1*size(assignment,1),dim2*size(assignment,2),strcat(num2str(M)))
+text(dim1,dim2,strcat(num2str(M)))
 ha = annotation('textbox',[0,0,1,1],'String',strcat(num2str(M)),'FitBoxToText','on');
 
 ha.Parent = gcf().CurrentAxes;
 
 ha.Position = [dim1,dim2 1 1];
 
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
+
 % maxPen=max(max(pen));
 
-disp('!!!')
+daspect([1,1,1])
+
+%disp('!!!')

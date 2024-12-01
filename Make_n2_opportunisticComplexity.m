@@ -1,6 +1,8 @@
 clc
 clear
 
+figure1=figure(1);
+
 % n=20;
 % np=20;
 % x=[0.5,0.5,0.5,0.5, 0.1,0.1,0.1,0.1, 0.1,0.1,0.1,0.1, 0.1,0.1,0.1,0.1, 0.1,0.1,0.1,0.1];
@@ -26,14 +28,10 @@ np=size(xp,2);
 origDir=cd("AllComparisons/OTO_minmax_pen/");
 [sol,rho_1to1,objVal_1to1]=Model_OTO_minmax_pen(n,np,x,y,xp,yp,0.001,0,[]);
 cd(origDir);
-[X,Y] = meshgrid(-1:0.005:17,-2:0.005:2);
+[X,Y] = meshgrid(-1:0.006:17,-2:0.006:2);
 origDir=cd("AllComparisons/");
 [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp);
 cd(origDir);
-
-set(gca,'FontSize',12)
-set(gca,'FontWeight','bold')
-set(gca,'FontName','times')
 
 % Create textbox
 annotation(figure1,'textbox',...

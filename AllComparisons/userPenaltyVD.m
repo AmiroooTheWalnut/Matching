@@ -100,15 +100,15 @@ for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     colorIndicesN(1,s)=clusters(s,indices(1,1));
 end
-s = scatter(x*size(assignment,1),y*size(assignment,2),40,c(colorIndicesN,:),'filled');
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
 s.MarkerEdgeColor = 'k';
 
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
         clusterVal=clusters(s,indices(1,m));
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color','k','LineWidth',3.3)
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color',c(clusterVal,:),'LineWidth',3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
@@ -117,10 +117,15 @@ for g=1:size(xp,2)
     indices=find(clusters(:,g)>0);
     colorIndicesNP(1,g)=clusters(indices(1,1),g);
 end
-s = scatter(xp*size(assignment,1),yp*size(assignment,2),40,c(colorIndicesNP,:),'filled');
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
 s.MarkerEdgeColor = 'w';
-xlim([0,1*size(assignment,1)])
-ylim([0,1*size(assignment,2)])
+xlim([0,1])
+ylim([0,1])
+daspect([1,1,1])
+
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
 
 figure(4)
 clf
@@ -136,15 +141,15 @@ for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     colorIndicesN(1,s)=clusters(s,indices(1,1));
 end
-s = scatter(x*size(assignment,1),y*size(assignment,2),40,c(colorIndicesN,:),'filled');
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
 s.MarkerEdgeColor = 'k';
 
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
         clusterVal=clusters(s,indices(1,m));
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color','k','LineWidth',3.3)
-        line([x(1,s),xp(1,indices(1,m))]*size(assignment,1),[y(1,s),yp(1,indices(1,m))]*size(assignment,2),'Color',c(clusterVal,:),'LineWidth',3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
@@ -153,8 +158,15 @@ for g=1:size(xp,2)
     indices=find(clusters(:,g)>0);
     colorIndicesNP(1,g)=clusters(indices(1,1),g);
 end
-s = scatter(xp*size(assignment,1),yp*size(assignment,2),40,c(colorIndicesNP,:),'filled');
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
 s.MarkerEdgeColor = 'w';
-xlim([0,1*size(assignment,1)])
-ylim([0,1*size(assignment,2)])
+xlim([0,1])
+ylim([0,1])
+
+daspect([1,1,1])
+
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
+
 % disp('!!!')
