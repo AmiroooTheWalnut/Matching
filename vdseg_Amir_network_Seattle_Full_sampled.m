@@ -319,10 +319,10 @@ writematrix(permut_Min_BN_Pen_Param,'permut_Min_BN_Pen_Param_Seattle.csv');
 writematrix(permut_Min_BN_Pen,'permut_Min_BN_Pen_Seattle.csv');
 writematrix(permut_Min_Sum_Pen,'permut_Min_Sum_Pen_Seattle.csv');
 
-plotResults(5,q_Added_Pen_1,permut_Min_BN_Sum_Pen,nodeLocations,shopIndices,schoolIndices,'Min\_BN\_Sum\_Pen')
-plotResults(8,q_Min_BN_Pen_Param,permut_Min_BN_Pen_Param,nodeLocations,shopIndices,schoolIndices,'Min\_BN\_Pen\_Param')
+% plotResults(5,q_Added_Pen_1,permut_Min_BN_Sum_Pen,nodeLocations,shopIndices,schoolIndices,'Min\_BN\_Sum\_Pen')
+% plotResults(8,q_Min_BN_Pen_Param,permut_Min_BN_Pen_Param,nodeLocations,shopIndices,schoolIndices,'Min\_BN\_Pen\_Param')
 plotResults(11,q_Min_BN_Pen,permut_Min_BN_Pen,nodeLocations,shopIndices,schoolIndices,'Min\_BN\_Pen')
-plotResults(14,q_Min_Sum_Pen,permut_Min_Sum_Pen,nodeLocations,shopIndices,schoolIndices,'Min\_Sum\_Pen')
+% plotResults(14,q_Min_Sum_Pen,permut_Min_Sum_Pen,nodeLocations,shopIndices,schoolIndices,'Min\_Sum\_Pen')
 
 q_Added_Pen_1(shopIndices,1)
 max(q_Added_Pen_1(:,1))
@@ -342,7 +342,7 @@ disp('DEBUG STOPPING POINT')
 function plotResults(figIndex,q,permute,nodeLocations,shopIndices,schoolIndices,name)
 [seattleRoads,~,alpha]=imread("SeattleOverlay.png");
 seattleRoads=flip(seattleRoads,1);
-% tucsonRoads=flip(tucsonRoads,2);
+% seattleRoads=flip(seattleRoads,2);
 alpha=flip(alpha,1);
 % alpha=flip(alpha,2);
 figure(figIndex)
@@ -378,7 +378,7 @@ title(name)
 figure(figIndex+1)
 clf
 hold on
-numCells=300;
+numCells=60;
 minLat=min(nodeLocations(:,1));
 maxLat=max(nodeLocations(:,1));
 minLon=min(nodeLocations(:,2));
@@ -398,23 +398,23 @@ for i=1:size(imgIndices,1)
         end
     end
 end
-image(img,'XData',[minLon+0.014,maxLon],'YData',[minLat+0.012,maxLat-0.005])
-image(seattleRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.26)
+% image(img,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
+image(seattleRoads,'XData',[minLon-0.01,maxLon+0.1],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.4)
 for i=1:size(shopXs,1)
     scatter(shopXs(i,1),shopYs(i,1),'filled','MarkerFaceColor',[1,0,0],'MarkerEdgeColor',c(i,:),'LineWidth',2)
 end
 for i=1:size(schoolXs,1)
-    scatter(schoolXs(permute(1,i),1),schoolYs(permute(1,i),1),'filled','MarkerFaceColor',[0,0,1],'MarkerEdgeColor',c(permute(i),:),'LineWidth',2)
+    scatter(schoolXs(permute(1,i),1),schoolYs(permute(1,i),1),'filled','MarkerFaceColor',[0,0,1],'MarkerEdgeColor',c(i,:),'LineWidth',2)
 end
 for i=1:size(permute,2)
-    line([shopXs(i),schoolXs(permute(1,i))],[shopYs(i),schoolYs(permute(1,i))],'Color',c(permute(i),:),'LineWidth',2)
+    line([shopXs(i),schoolXs(permute(1,i))],[shopYs(i),schoolYs(permute(1,i))],'Color',c(i,:),'LineWidth',2)
 end
 title(name)
 
 figure(figIndex+2)
 clf
 hold on
-numCells=300;
+numCells=60;
 minLat=min(nodeLocations(:,1));
 maxLat=max(nodeLocations(:,1));
 minLon=min(nodeLocations(:,2));
@@ -434,17 +434,17 @@ for i=1:size(penalties,1)
         end
     end
 end
-imagesc(img_p,'XData',[minLon+0.014,maxLon],'YData',[minLat+0.012,maxLat-0.005])
+imagesc(img_p,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
 image(seattleRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.1)
 for i=1:size(shopXs,1)
-    scatter(shopXs(permute(1,i),1),shopYs(permute(1,i),1),'filled','MarkerFaceColor',[1,0,0],'MarkerEdgeColor',c(permute(i),:),'LineWidth',2)
+    scatter(shopXs(i,1),shopYs(i,1),'filled','MarkerFaceColor',[1,0,0],'MarkerEdgeColor',c(i,:),'LineWidth',2)
 end
 for i=1:size(schoolXs,1)
-    scatter(schoolXs(permute(1,i),1),schoolYs(permute(1,i),1),'filled','MarkerFaceColor',[0,0,1],'MarkerEdgeColor',c(permute(i),:),'LineWidth',2)
+    scatter(schoolXs(permute(1,i),1),schoolYs(permute(1,i),1),'filled','MarkerFaceColor',[0,0,1],'MarkerEdgeColor',c(i,:),'LineWidth',2)
 end
 for i=1:size(permute,2)
     % line([shopXs(permute(1,i)),schoolXs(permute(1,i))],[shopYs(permute(1,i)),schoolYs(permute(1,i))],'Color',c(permute(i),:),'LineWidth',2)
-    line([shopXs(i),schoolXs(permute(1,i))],[shopYs(i),schoolYs(permute(1,i))],'Color',c(permute(i),:),'LineWidth',2)
+    line([shopXs(i),schoolXs(permute(1,i))],[shopYs(i),schoolYs(permute(1,i))],'Color',c(i,:),'LineWidth',2)
 end
 title(name)
 colorbar

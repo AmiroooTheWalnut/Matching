@@ -1,12 +1,12 @@
 clc
 clear
-load("OTO_minmax_pen\OTO_minmax_pen.mat")
+load("OTO_minmax_pen/OTO_minmax_pen.mat")
 data=[all_rho'];
-load("TTO_minmax_pen\TTO_minmax_pen.mat")
+load("TTO_minmax_pen/TTO_minmax_pen.mat")
 data=[data,all_rho'];
-load("TTO_RP_minmax_pen\TTO_RP_minmax_pen.mat")
+load("TTO_RP_minmax_pen/TTO_RP_minmax_pen.mat")
 data=[data,all_rho'];
-load("TTO_9M_minmax_pen\TTO_9M_minmax_pen.mat")
+load("TTO_9M_minmax_pen/TTO_9M_minmax_pen.mat")
 data=[data,all_rho'];
 figure(1)
 clf

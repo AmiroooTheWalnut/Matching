@@ -1,5 +1,13 @@
 function [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp)
-c = jet(size(sol,1));
+rng(5)
+offset=3;
+c = jet(size(sol,1)+offset);
+c = c(offset-1:size(sol,1)+offset,:);
+c = c*1.1;
+c(c>1)=1;
+idxes=randperm(size(c,1));
+c=c(idxes,:);
+% c = parula(size(sol,1));
 pen(size(X,1),size(X,2))=0;
 assignment(size(X,1),size(X,2))=0;
 clusters(size(sol,1),size(sol,2))=0;
@@ -101,9 +109,9 @@ s.MarkerEdgeColor = 'k';
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
-        %clusterVal=clusters(s,indices(1,m));
-        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
-        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
+        clusterVal=clusters(s,indices(1,m));
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
@@ -126,6 +134,9 @@ figure(2)
 clf
 hold on
 imagesc(X(1,:),Y(:,1)',pen)
+grid on
+set(gca,'GridAlpha',0.8)
+set(gca,'Layer','top')
 cp = jet(1000);
 colormap(cp);
 %set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
@@ -142,9 +153,9 @@ s.MarkerEdgeColor = 'k';
 for s=1:size(x,2)
     indices=find(clusters(s,:)>0);
     for m=1:size(indices,2)
-        %clusterVal=clusters(s,indices(1,m));
-        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
-        %line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
+        clusterVal=clusters(s,indices(1,m));
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
     end
 end
 colorIndicesNP=[];
