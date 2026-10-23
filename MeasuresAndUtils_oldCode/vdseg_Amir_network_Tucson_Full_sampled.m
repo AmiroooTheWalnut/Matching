@@ -378,7 +378,7 @@ title(name)
 figure(figIndex+1)
 clf
 hold on
-numCells=300;
+numCells=50;
 minLat=min(nodeLocations(:,1));
 maxLat=max(nodeLocations(:,1));
 minLon=min(nodeLocations(:,2));
@@ -399,7 +399,7 @@ for i=1:size(imgIndices,1)
     end
 end
 image(img,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
-image(tucsonRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.26)
+image(tucsonRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.2)
 for i=1:size(shopXs,1)
     scatter(shopXs(i,1),shopYs(i,1),'filled','MarkerFaceColor',[1,0,0],'MarkerEdgeColor',c(i,:),'LineWidth',2)
 end

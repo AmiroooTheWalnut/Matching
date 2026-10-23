@@ -421,18 +421,18 @@ for i=1:n
     end
 end
 
-for i=1:n
-    sSol=find(solution_ij(i,:)==1);
-    for m=1:size(sSol,2)
-        text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
-    end
-end
-for i=1:np
-    gSol=find(solution_ij(:,i)==1);
-    for m=1:size(gSol,1)
-        text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
-    end
-end
+% for i=1:n
+%     sSol=find(solution_ij(i,:)==1);
+%     for m=1:size(sSol,2)
+%         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+%     end
+% end
+% for i=1:np
+%     gSol=find(solution_ij(:,i)==1);
+%     for m=1:size(gSol,1)
+%         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
+%     end
+% end
 
 solution_ji(n,np)=0;
 for i=1:n
@@ -442,18 +442,18 @@ for i=1:n
     end
 end
 
-for i=1:n
-    sSol=find(solution_ji(i,:)==1);
-    for m=1:size(sSol,2)
-        text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
-    end
-end
-for i=1:np
-    gSol=find(solution_ji(:,i)==1);
-    for m=1:size(gSol,1)
-        text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
-    end
-end
+% for i=1:n
+%     sSol=find(solution_ji(i,:)==1);
+%     for m=1:size(sSol,2)
+%         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+%     end
+% end
+% for i=1:np
+%     gSol=find(solution_ji(:,i)==1);
+%     for m=1:size(gSol,1)
+%         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
+%     end
+% end
 for i=1:n
     for j=1:np
         if solution_ji(i,j)==1

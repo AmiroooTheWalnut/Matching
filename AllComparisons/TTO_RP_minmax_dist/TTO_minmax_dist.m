@@ -1,17 +1,20 @@
 clc
 clear
-rng(1)
+rng(46)
 if isfile('TTO_minmax_dist.mat')
-    n=10;
-    np=10;
+    n=9;
+    np=9;
     x=rand(1,n);
     y=rand(1,n);
     xp=rand(1,np);
     yp=rand(1,np);
     [sol,rho_1to1,objVal_1to1]=Model_TTO_minmax_dist(n,np,x,y,xp,yp,0.001,0,[]);
-    [X,Y] = meshgrid(0:0.006:1,0:0.006:1);
+    [X,Y] = meshgrid(0:0.001:1,0:0.001:1);
     baseFolder=cd('..');
     [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp);
+    % sol(3,6)=1;
+    % sol(7,5)=1;
+    % sol(8,1)=1;
     [penVD,assignmentVD]=userPenaltyVD(X,Y,sol,x,y,xp,yp);
     disp('!!!')
 else

@@ -452,6 +452,17 @@ title("Tucson TOM")
 
 ylabel("Latitude")
 xlabel("Longitude")
+ax = gca;
+ax.YGrid = 'on';
+ax.FontSize = 12; 
+%ax.FontName = 'times';
+ax.FontWeight = 'bold';
+
+set(findall(gcf,'-property','FontName'),'FontName','Times New Roman')
+daspect([1,1,1])
+
+xlim([-111.061,-110.733])
+ylim([32.08,32.3388])
 
 exportgraphics(gcf,'tucson_TOM.pdf','ContentType','vector')
 

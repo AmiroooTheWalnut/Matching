@@ -1,9 +1,9 @@
 clc
 clear
-rng(1)
+rng(46)
 if isfile('TTO_minsum_dist.mat')
-    n=10;
-    np=10;
+    n=9;
+    np=9;
     x=rand(1,n);
     y=rand(1,n);
     xp=rand(1,np);

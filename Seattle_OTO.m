@@ -395,7 +395,7 @@ for i=1:size(imgIndices,1)
     end
 end
 % image(img,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
-image(seattleRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.4)
+image(seattleRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.8)
 for i=1:size(shopXs,1)
     for j=1:size(clusters(i,:),2)
         if clusters(i,j)>0
@@ -444,7 +444,7 @@ exportgraphics(gcf,'seattle_OOM.pdf','ContentType','vector')
 figure(3)
 clf
 hold on
-numCells=50;
+numCells=22;
 minLat=min(nodeLocations(:,1));
 maxLat=max(nodeLocations(:,1));
 minLon=min(nodeLocations(:,2));
@@ -460,12 +460,20 @@ for i=1:size(penalties,1)
     for j=1:size(penalties,2)
         val=mean(penalties{i,j});
         if isnan(val)==false
-            img_p(i,j)=val;
+            % img_p(i,j)=val;
+            img_p(i,j)=val/4;
         end
     end
 end
-imagesc(img_p,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
-image(seattleRoads,'XData',[minLon,maxLon],'YData',[minLat,maxLat],'AlphaData',alpha,'AlphaData',0.1)
+img_p_adjusted(size(img_p,1),size(img_p,2)+0)=0;
+img_p_adjusted(:,1+0:size(img_p_adjusted,2))=img_p;
+alpha_extracted=double(img_p_adjusted>0)/1.1;
+
+% image(img_p,'XData',[minLon,maxLon],'YData',[minLat,maxLat])
+alpha=(double(alpha)/255)/2;
+imagesc(img_p_adjusted,'XData',[minLon*1.00005,maxLon*0.99987],'YData',[minLat*1.0003,maxLat],'AlphaData',alpha_extracted)
+image(seattleRoads,'XData',[minLon*1.00038,maxLon*0.99984],'YData',[minLat,maxLat],'AlphaData',alpha);
+
 for i=1:size(shopXs,1)
     for j=1:size(clusters(i,:),2)
         if clusters(i,j)>0
@@ -493,5 +501,6 @@ for i=1:size(clusters,1)
 end
 title("Seattle OTO")
 colorbar
-
+% daspect([1,1,1])
+xlabel("")
 disp('!!!')

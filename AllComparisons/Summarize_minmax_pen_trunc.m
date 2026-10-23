@@ -16,7 +16,7 @@ hold on
 
 % daviolinplot([all_rho_1to1',all_rho_2to1'],'violin','full','box',0,'outliers',0)
 
-vplot=violinplot([data],{'1-1 matching','9 matching','V matching'},'ShowBox',false,'ShowMean', true,'MarkerSize',8,'MedianMarkerSize',50);
+vplot=violinplot([data],{'OOM','DVM','VM'},'ShowBox',false,'ShowMean', true,'MarkerSize',8,'MedianMarkerSize',50);
 vplot(1,1).MeanPlot.LineWidth=5;
 vplot(1,2).MeanPlot.LineWidth=5;
 vplot(1,3).MeanPlot.LineWidth=5;
@@ -143,4 +143,4 @@ set(gca,'FontName','times')
 % ylim([1,3.5])
 % % set(gca, 'TickLabelInterpreter', 'latex')
 
-exportgraphics(gcf,'randomExp_3MatchingTypes.pdf','ContentType','vector')
+exportgraphics(gcf,'randomExp_3MatchingTypesV4.pdf','ContentType','vector')

@@ -1,25 +1,28 @@
 clc
 clear
 
-a=-100;
-b=0;
-c=6;
+b=-2000;
+c=0;
+ai=6;
 figure(1)
 clf
 hold on
-sequence(1,1)=c;
+sequence(1,1)=ai;
 counter=2;
-ezplot(strcat('(abs(x-(',num2str(a),')))/(abs(x-(',num2str(b),')))'),[-5,110])
+ezplot(strcat('(abs(x-(',num2str(b),')))/(abs(x-(',num2str(c),')))'),[-5,110])
 for i=1:40
-    d=(2*((b^2)-(a*c))/(2*b-a-c))-c;
-    h1=ezplot(strcat('(abs(x-(',num2str(b),')))/(abs(x-(',num2str(c),')))'),[-5,110]);
+    % if i==10
+    %     disp('DEBUG!!!')
+    % end
+    d=(2*((c^2)-(b*ai))/(2*c-b-ai))-ai;
+    h1=ezplot(strcat('(abs(x-(',num2str(c),')))/(abs(x-(',num2str(ai),')))'),[-5,110]);
     set(h1,'LineStyle','--')
-    h2=ezplot(strcat('(abs(x-(',num2str(b),')))/(abs(x-(',num2str(d),')))'),[-5,110]);
+    h2=ezplot(strcat('(abs(x-(',num2str(c),')))/(abs(x-(',num2str(d),')))'),[-5,110]);
     set(h2,'LineStyle','--')
-    scatter((c+d)/2,((c+d)/2-b)/((c+d)/2-c),'filled')
-    xlim([-5,110])
+    scatter((ai+d)/2,((ai+d)/2-c)/((ai+d)/2-ai),'filled')
+    xlim([-5,250])
     ylim([-1,20])
-    c=d;
-    sequence(1,counter)=c;
+    ai=d;
+    sequence(1,counter)=ai;
     counter=counter+1;
 end
