@@ -354,57 +354,57 @@ end
 % lb(1,size(lb,2)+1)=0;
 
 options = optimoptions('intlinprog');
-% options.Display="none";
+options.Display="none";
 % [sol,fval,exitflag,output]=intlinprog(f,intcon,A,B,Aeq,Beq,lb,ub,[],options);
 [sol,fval,exitflag,output]=intlinprog(f,intcon,A,B,Aeq,Beq,[],[],[],options);
 if exitflag~=1
     disp('SOLUTION NOT FOUND!!!')
 end
-figure(2)
-clf
-hold on
-
-CH_i(1,n)=0;
-for i=1:n
-    CH_i(1,i)=round(sol(n*np+n*np+i));
-end
-A_i(1,n)=0;
-for i=1:n
-    A_i(1,i)=round(sol(n*np+n*np+n+i));
-end
-F_i(1,n)=0;
-for i=1:n
-    F_i(1,i)=round(sol(n*np+n*np+n+n+i));
-end
-
-CH_j(1,np)=0;
-for j=1:np
-    CH_j(1,j)=round(sol(n*np+n*np+n+n+n+j));
-end
-A_j(1,np)=0;
-for j=1:np
-    A_j(1,j)=round(sol(n*np+n*np+n+n+n+np+j));
-end
-F_j(1,np)=0;
-for j=1:np
-    F_j(1,j)=round(sol(n*np+n*np+n+n+n+np+np+j));
-end
-
-sCH=scatter(x(1,find(CH_i==1)),y(1,find(CH_i==1)),'d','filled','MarkerFaceColor',[0 .0 .9]);
-sCH.SizeData = 100;
-gCH=scatter(xp(1,find(CH_j==1)),yp(1,find(CH_j==1)),'d','filled','MarkerFaceColor',[0.9 .0 .0]);
-gCH.SizeData = 100;
-
-sA=scatter(x(1,find(A_i==1)),y(1,find(A_i==1)),'o','filled','MarkerFaceColor',[0 .0 .9]);
-sA.SizeData = 100;
-gA=scatter(xp(1,find(A_j==1)),yp(1,find(A_j==1)),'o','filled','MarkerFaceColor',[0.9 .0 .0]);
-gA.SizeData = 100;
-
-sF=scatter(x(1,find(F_i==1)),y(1,find(F_i==1)),'square','filled','MarkerFaceColor',[0 .0 .9]);
-sF.SizeData = 100;
-gF=scatter(xp(1,find(F_j==1)),yp(1,find(F_j==1)),'square','filled','MarkerFaceColor',[0.9 .0 .0]);
-gF.SizeData = 100;
-
+% figure(2)
+% clf
+% hold on
+% 
+% CH_i(1,n)=0;
+% for i=1:n
+%     CH_i(1,i)=round(sol(n*np+n*np+i));
+% end
+% A_i(1,n)=0;
+% for i=1:n
+%     A_i(1,i)=round(sol(n*np+n*np+n+i));
+% end
+% F_i(1,n)=0;
+% for i=1:n
+%     F_i(1,i)=round(sol(n*np+n*np+n+n+i));
+% end
+% 
+% CH_j(1,np)=0;
+% for j=1:np
+%     CH_j(1,j)=round(sol(n*np+n*np+n+n+n+j));
+% end
+% A_j(1,np)=0;
+% for j=1:np
+%     A_j(1,j)=round(sol(n*np+n*np+n+n+n+np+j));
+% end
+% F_j(1,np)=0;
+% for j=1:np
+%     F_j(1,j)=round(sol(n*np+n*np+n+n+n+np+np+j));
+% end
+% 
+% sCH=scatter(x(1,find(CH_i==1)),y(1,find(CH_i==1)),'d','filled','MarkerFaceColor',[0 .0 .9]);
+% sCH.SizeData = 100;
+% gCH=scatter(xp(1,find(CH_j==1)),yp(1,find(CH_j==1)),'d','filled','MarkerFaceColor',[0.9 .0 .0]);
+% gCH.SizeData = 100;
+% 
+% sA=scatter(x(1,find(A_i==1)),y(1,find(A_i==1)),'o','filled','MarkerFaceColor',[0 .0 .9]);
+% sA.SizeData = 100;
+% gA=scatter(xp(1,find(A_j==1)),yp(1,find(A_j==1)),'o','filled','MarkerFaceColor',[0.9 .0 .0]);
+% gA.SizeData = 100;
+% 
+% sF=scatter(x(1,find(F_i==1)),y(1,find(F_i==1)),'square','filled','MarkerFaceColor',[0 .0 .9]);
+% sF.SizeData = 100;
+% gF=scatter(xp(1,find(F_j==1)),yp(1,find(F_j==1)),'square','filled','MarkerFaceColor',[0.9 .0 .0]);
+% gF.SizeData = 100;
+% 
 solution_ij(n,np)=0;
 for i=1:n
     for j=1:np
@@ -412,28 +412,28 @@ for i=1:n
         solution_ij(i,j)=round(sol(id));
     end
 end
-
-for i=1:n
-    for j=1:np
-        if solution_ij(i,j)==1
-            myDrawArrow(xp(1,j),x(1,i),yp(1,j),y(1,i),[1,0,0],0.02,6,0.5)
-        end
-    end
-end
-
+% 
 % for i=1:n
-%     sSol=find(solution_ij(i,:)==1);
-%     for m=1:size(sSol,2)
-%         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+%     for j=1:np
+%         if solution_ij(i,j)==1
+%             myDrawArrow(xp(1,j),x(1,i),yp(1,j),y(1,i),[1,0,0],0.02,6,0.5)
+%         end
 %     end
 % end
-% for i=1:np
-%     gSol=find(solution_ij(:,i)==1);
-%     for m=1:size(gSol,1)
-%         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
-%     end
-% end
-
+% 
+% % for i=1:n
+% %     sSol=find(solution_ij(i,:)==1);
+% %     for m=1:size(sSol,2)
+% %         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+% %     end
+% % end
+% % for i=1:np
+% %     gSol=find(solution_ij(:,i)==1);
+% %     for m=1:size(gSol,1)
+% %         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
+% %     end
+% % end
+% 
 solution_ji(n,np)=0;
 for i=1:n
     for j=1:np
@@ -441,27 +441,27 @@ for i=1:n
         solution_ji(i,j)=round(sol(id));
     end
 end
-
+% 
+% % for i=1:n
+% %     sSol=find(solution_ji(i,:)==1);
+% %     for m=1:size(sSol,2)
+% %         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+% %     end
+% % end
+% % for i=1:np
+% %     gSol=find(solution_ji(:,i)==1);
+% %     for m=1:size(gSol,1)
+% %         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
+% %     end
+% % end
 % for i=1:n
-%     sSol=find(solution_ji(i,:)==1);
-%     for m=1:size(sSol,2)
-%         text(x(1,i),y(1,i)+(m-1)*0.01+0.01,strcat('s',num2str(i),": ",num2str(w_s(i,sSol(1,m)),'%.2f')))
+%     for j=1:np
+%         if solution_ji(i,j)==1
+%             myDrawArrow(x(1,i),xp(1,j),y(1,i),yp(1,j),[0,0,1],0.02,2,0.2)
+%         end
 %     end
 % end
-% for i=1:np
-%     gSol=find(solution_ji(:,i)==1);
-%     for m=1:size(gSol,1)
-%         text(xp(1,i),yp(1,i)+(m-1)*0.01+0.01,strcat('g',num2str(i),": ",num2str(w_g(gSol(m,1),i),'%.2f')))
-%     end
-% end
-for i=1:n
-    for j=1:np
-        if solution_ji(i,j)==1
-            myDrawArrow(x(1,i),xp(1,j),y(1,i),yp(1,j),[0,0,1],0.02,2,0.2)
-        end
-    end
-end
-lg = legend([sCH gCH sA gA sF gF],{'Shop Cluster Head','Gym Cluster Head','Shop Adjacent','Gym Adjacent','Shop Far','Gym Far'});
+% lg = legend([sCH gCH sA gA sF gF],{'Shop Cluster Head','Gym Cluster Head','Shop Adjacent','Gym Adjacent','Shop Far','Gym Far'});
 
 matching_sol={solution_ij,solution_ji};
 rho=sol(n*np+n*np+n+n+n+np+np+np+1,1);

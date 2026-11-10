@@ -16,7 +16,7 @@ hold on
 
 % daviolinplot([all_rho_1to1',all_rho_2to1'],'violin','full','box',0,'outliers',0)
 
-vplot=violinplot([data],{'OOM','DVM','VM'},'ShowBox',false,'ShowMean', true,'MarkerSize',8,'MedianMarkerSize',50);
+vplot=violinplot([data],{'OOM','VM','DVM'},'ShowBox',false,'ShowMean', true,'MarkerSize',8,'MedianMarkerSize',50);
 vplot(1,1).MeanPlot.LineWidth=5;
 vplot(1,2).MeanPlot.LineWidth=5;
 vplot(1,3).MeanPlot.LineWidth=5;
