@@ -1,4 +1,9 @@
-function [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp)
+function [pen,assignment]=userPenaltyMinPen(X,Y,sol,x,y,xp,yp,fig1Number,fig2Number,figMergeNumber)
+if nargin==7
+    fig1Number=1;
+    fig2Number=2;
+    figMergeNumber=3;
+end
 rng(5)
 offset=3;
 c = jet(size(sol,1)+offset);
@@ -91,7 +96,7 @@ for i=1:size(X,1)
         % assignment(i,j)=indexG;
     end
 end
-figure(1)
+figure(fig1Number)
 clf
 hold on
 image(X(1,:),Y(:,1)',assignment)
@@ -133,8 +138,16 @@ daspect([1,1,1])
 set(gca,'FontSize',12)
 set(gca,'FontWeight','bold')
 set(gca,'FontName','times')
+hVS=voronoi([x],[y]);
+set(hVS, 'Color',[1,0.6,0], 'LineWidth',6)
 
-figure(2)
+hVG=voronoi([xp],[yp]);
+set(hVG, 'Color',[0,1.0,0], 'LineWidth',6)
+
+hVp=voronoi([x,xp],[y,yp]);
+set(hVp, 'Color',[0,0.0,0], 'LineWidth',2)
+
+figure(fig2Number)
 clf
 hold on
 imagesc(X(1,:),Y(:,1)',pen)
@@ -192,5 +205,125 @@ set(gca,'FontName','times')
 % maxPen=max(max(pen));
 
 daspect([1,1,1])
+hVS=voronoi([x],[y]);
+set(hVS, 'Color',[1,0.6,0], 'LineWidth',6)
+
+hVG=voronoi([xp],[yp]);
+set(hVG, 'Color',[0,1.0,0], 'LineWidth',6)
+
+hVp=voronoi([x,xp],[y,yp]);
+set(hVp, 'Color',[0,0.0,0], 'LineWidth',2)
+
+figure(figMergeNumber)
+clf
+hold on
+RGBAssignment=ind2rgb(assignment,c);
+image(RGBAssignment, 'XData', [0 1], 'YData', [0 1]);
+% image(X(1,:),Y(:,1)',assignment)
+% colormap(c);
+%set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
+%set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
+
+for s=1:size(x,2)
+    indices=find(clusters(s,:)>0);
+    for m=1:size(indices,2)
+        clusterVal=clusters(s,indices(1,m));
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',4.5)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
+    end
+end
+colorIndicesN(size(x,2))=0;
+for s=1:size(x,2)
+    indices=find(clusters(s,:)>0);
+    colorIndicesN(1,s)=clusters(s,indices(1,1));
+end
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
+s.MarkerEdgeColor = 'k';
+s.LineWidth = 6;
+
+colorIndicesNP=[];
+colorIndicesNP(size(x,2))=0;
+for g=1:size(xp,2)
+    indices=find(clusters(:,g)>0);
+    colorIndicesNP(1,g)=clusters(indices(1,1),g);
+end
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
+s.MarkerEdgeColor = 'w';
+s.LineWidth = 6;
+s.Marker="^";
+xlim([min(X(1,:)),max(X(1,:))])
+ylim([min(Y(:,1)),max(Y(:,1))])
+daspect([1,1,1])
+
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
+
+
+hSec=imagesc(X(1,:),Y(:,1)',pen);
+hSec.AlphaData = 0.6;
+grid on
+set(gca,'GridAlpha',0.8)
+set(gca,'Layer','top')
+cp = jet(1000);
+colormap(cp);
+%set(gca, 'XTick', linspace(1, size(assignment,1), 11), 'XTickLabel', linspace(0, 1, 11));
+%set(gca, 'YTick', linspace(1, size(assignment,2), 11), 'YTickLabel', linspace(0, 1, 11));
+colorIndicesN=[];
+colorIndicesN(size(x,2))=0;
+for s=1:size(x,2)
+    indices=find(clusters(s,:)>0);
+    colorIndicesN(1,s)=clusters(s,indices(1,1));
+end
+s = scatter(x,y,40,c(colorIndicesN,:),'filled');
+s.MarkerEdgeColor = 'k';
+
+for s=1:size(x,2)
+    indices=find(clusters(s,:)>0);
+    for m=1:size(indices,2)
+        clusterVal=clusters(s,indices(1,m));
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color','k','LineWidth',3.3)
+        line([x(1,s),xp(1,indices(1,m))],[y(1,s),yp(1,indices(1,m))],'Color',c(clusterVal,:),'LineWidth',3)
+    end
+end
+colorIndicesNP=[];
+colorIndicesNP(size(x,2))=0;
+for g=1:size(xp,2)
+    indices=find(clusters(:,g)>0);
+    colorIndicesNP(1,g)=clusters(indices(1,1),g);
+end
+s = scatter(xp,yp,40,c(colorIndicesNP,:),'filled');
+s.MarkerEdgeColor = 'k';
+xlim([min(X(1,:)),max(X(1,:))])
+ylim([min(Y(:,1)),max(Y(:,1))])
+%disp('!!!')
+
+% [M,I] = max(pen,[],"all")
+
+[M,I] = max(pen,[],"all","linear");
+[dim1, dim2] = ind2sub(size(pen),I)
+text(dim1,dim2,strcat(num2str(M)))
+ha = annotation('textbox',[0,0,1,1],'String',strcat(num2str(M)),'FitBoxToText','on');
+
+ha.Parent = gcf().CurrentAxes;
+
+ha.Position = [dim1,dim2 1 1];
+
+set(gca,'FontSize',12)
+set(gca,'FontWeight','bold')
+set(gca,'FontName','times')
+
+% maxPen=max(max(pen));
+
+daspect([1,1,1])
+hVS=voronoi([x],[y]);
+set(hVS, 'Color',[1,0.6,0], 'LineWidth',6)
+
+hVG=voronoi([xp],[yp]);
+set(hVG, 'Color',[0,1.0,0], 'LineWidth',6)
+
+hVp=voronoi([x,xp],[y,yp]);
+set(hVp, 'Color',[0,0.0,0], 'LineWidth',2)
+
 
 %disp('!!!')
